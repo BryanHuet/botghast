@@ -64,6 +64,7 @@ Every text sent on Discord (in French), the embed colours and the display limits
 | `?donneavis` | Reply to a message with this command: the bot answers it with a random GIF |
 | `?citation` | Send a random philosophical quote |
 | `?cherchecitation <keyword>` | Search quotes by keyword (quote text or author), first 3 results |
+| `?tunnel` | Send the tunnel message (text editable in `bot/data/messages.json`, key `tunnel.message`) |
 
 ### Voice commands
 | Command | Description |

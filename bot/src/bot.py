@@ -5,6 +5,7 @@ Commands:
 - aide: Show the list of commands
 - donneavis: Reply to a referenced message with a random GIF
 - citation / cherchecitation: Send a random quote, or search quotes by keyword
+- tunnel: Send the tunnel message (text in data/messages.json)
 - joue / viking / suivant / file / stop: Play YouTube videos or a Spotify playlist in a voice channel
 
 This file only holds the commands. The rest lives in dedicated modules:
@@ -34,7 +35,7 @@ from log import logger
 from spotify_client import fetch_spotify_playlist, parse_spotify_playlist_id
 from texts import t
 from views import (format_quote, format_track_line, help_text, message_embed, now_playing_embed,
-                   playlist_embed, queue_embed, queued_embed, search_results_text)
+                   playlist_embed, queue_embed, queued_embed, search_results_text, split_message)
 from youtube import extract_audio_info, is_youtube_playlist
 
 setproctitle("BotGhast")
@@ -257,6 +258,33 @@ async def on_voice_state_update(member, before, after):
         None
     """
     music.watch_listeners(member.guild)
+
+
+@bot.command(name='tunnel', help='Send the tunnel message')
+async def tunnel(ctx):
+    """
+    Send the tunnel message, editable in data/messages.json (tunnel.message).
+
+    Texts longer than a Discord message (2000 characters) are sent as several messages.
+
+    Args:
+        ctx: discord.ext.commands.Context object
+
+    Returns:
+        None
+
+    Usage:
+        ?tunnel
+    """
+    server = guild_name(ctx)
+    logger.info(f"Command 'tunnel' invoked by {ctx.author} in channel {ctx.channel} on server {server}")
+
+    try:
+        for chunk in split_message(t('tunnel.message')):
+            await ctx.send(chunk)
+    except Exception as e:
+        logger.error(f"Error in tunnel command: {e} on server {server}")
+        await ctx.reply(t('tunnel.error'))
 
 
 @bot.command(name='joue', help='Play a YouTube video audio in your voice channel')

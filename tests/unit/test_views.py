@@ -211,3 +211,31 @@ class TestQueueEmbed:
         embed = views.queue_embed(guild, None, deque())
         assert embed.author.name == 'Mon serveur'
         assert embed.author.icon_url == 'https://cdn.discordapp.com/icons/1.png'
+
+
+class TestSplitMessage:
+    def test_short_text_is_one_chunk(self):
+        assert views.split_message('  Bonjour  ') == ['Bonjour']
+
+    def test_empty_text_gives_no_chunk(self):
+        assert views.split_message('') == []
+
+    def test_cuts_between_paragraphs_first(self, monkeypatch):
+        monkeypatch.setattr(views, 'style', lambda key: 20)
+        assert views.split_message('aaaa bbbb\ncccc\n\ndddd eeee') == ['aaaa bbbb\ncccc', 'dddd eeee']
+
+    def test_then_between_lines(self, monkeypatch):
+        monkeypatch.setattr(views, 'style', lambda key: 12)
+        assert views.split_message('aaaa bbbb\ncccc dddd') == ['aaaa bbbb', 'cccc dddd']
+
+    def test_then_between_words(self, monkeypatch):
+        monkeypatch.setattr(views, 'style', lambda key: 10)
+        assert views.split_message('aaaa bbbb cccc dddd') == ['aaaa bbbb', 'cccc dddd']
+
+    def test_cuts_inside_a_too_long_word(self, monkeypatch):
+        monkeypatch.setattr(views, 'style', lambda key: 4)
+        assert views.split_message('abcdefghij') == ['abcd', 'efgh', 'ij']
+
+    def test_real_limit_respected(self):
+        chunks = views.split_message('x' * 4500)
+        assert [len(c) for c in chunks] == [2000, 2000, 500]

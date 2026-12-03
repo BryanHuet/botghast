@@ -96,6 +96,37 @@ def search_results_text(keyword, results):
     return '\n'.join(lines)
 
 
+def split_message(text):
+    """
+    Split a text into chunks that fit in a Discord message (style message_max_length).
+
+    Cuts preferably between paragraphs, then between lines, then between words, and only
+    cuts inside a word when it is longer than the limit by itself.
+
+    Args:
+        text: Text to split
+
+    Returns:
+        list[str]: Non-empty chunks, in order
+    """
+    limit = style('message_max_length')
+    chunks = []
+    rest = text.strip()
+    while len(rest) > limit:
+        window = rest[:limit + 1]
+        for separator in ('\n\n', '\n', ' '):
+            cut = window.rfind(separator)
+            if cut > 0:
+                break
+        else:
+            cut = limit
+        chunks.append(rest[:cut].rstrip())
+        rest = rest[cut:].lstrip()
+    if rest:
+        chunks.append(rest)
+    return chunks
+
+
 def set_requester_footer(embed, requester, key='embeds.requested_by'):
     """
     Show who requested a track (or ran a command) in the footer of an embed, with their avatar.
