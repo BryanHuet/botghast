@@ -6,7 +6,7 @@ import config
 import texts
 from fakes import FakeCtx
 
-EXPECTED_COMMANDS = {'aide', 'donneavis', 'citation', 'cherchecitation',
+EXPECTED_COMMANDS = {'aide', 'donneavis', 'citation', 'cherchecitation', 'tunnel',
                      'joue', 'viking', 'suivant', 'file', 'stop'}
 
 

@@ -6,7 +6,8 @@
     },
     "queue_preview_size": 10,
     "max_label_length": 90,
-    "search_results": 3
+    "search_results": 3,
+    "message_max_length": 2000
   },
   "common": {
     "server_only": "Cette commande ne fonctionne que sur un serveur.",
@@ -22,6 +23,7 @@
       {"usage": "donneavis", "description": "Répondre à un message avec un GIF aléatoire"},
       {"usage": "citation", "description": "Obtenir une citation philosophique aléatoire"},
       {"usage": "cherchecitation <mot-clé>", "description": "Rechercher des citations par mot-clé"},
+      {"usage": "tunnel", "description": "Envoyer le message du tunnel"},
       {"usage": "joue <lien YouTube>", "description": "Jouer une vidéo ou une playlist YouTube en vocal (ajout en file si un titre est en cours)"},
       {"usage": "viking", "description": "Jouer la playlist viking"},
       {"usage": "suivant", "description": "Passer au titre suivant"},
@@ -51,6 +53,10 @@
     "result": "{index}. {quote}",
     "more": "... et {count} autres résultats.",
     "error": "Erreur lors de la recherche de citations."
+  },
+  "tunnel": {
+    "message": "Alors, Sotha Sil c'était un membre du Tribunal des Elfes Noirs (aka des Dunmers). Et c'est un personnage important de leur histoire car durant la 1ère ère, les Dunmers étaient encore des Chimers : ils ressemblaient aux hauts elfes. Ils ont quitté l'ile du Couchant, premier lieu de colonisation des premiers elfes, parce qu'ils étaient en désaccord avec les autres sur les dieux à vénérer. Les Chimers croyaient en de bons daedra : Azura, Méphala et Boethia, ce qui était inadmissible pour les autres, préférant les Aedras. Les Chimers s'éxilèrent vers Tamriel et s'installèrent dans la province de Morrowind. Sur place vivait déjà une autre race d'Elfes : les Dwemers (ou nains). Ces derniers étaient sans cesse en guerre contre des hommes : les Nordiques et acceptèrent plus ou moins des alliances avec les Chimers. Malgré tout, les deux races s'opposaient sur plusieurs plans notamment religieux. Les dwemmer étaient une race technologiquement très avancée et rejetaient les dieux Aedras et Daedras. Un de leurs grands architectes, Kagrenac, avait pour objectif de créer un nouveau dieu qui donnerait aux Dwemers l'immortalité. Vient la bataille du mont Écarlate, où un conflit éclata entre les deux races lorsque les Chimers découvrirent l'objectif de Kagrenac. Une bataille s'engagea au centre de l'île de Vvanderfell près du volcan Écarlate, et pris de court, Kagrenac utilisa ses derniers outils forgés sur un artefact légendaire: le cœur de Lorkhan, qui devait donner vie au nouveau dieu. Survient alors un des plus grands mystères non résolus : tous les Dwemers disparurent. Les Chimers en profitèrent pour s'approprier les lieux et les outils. La princesse Daedra Azura demanda au Tribunal (les 3 grands conseillers du chef des Chimers composés de Almalexia, Sotha Sil et Vivec) de ne jamais utiliser le cœur de Lorkhan pour eux-mêmes.\n Après avoir étudié les outils de Kagrenac, Sotha Sil convainquit ses partenaires du Tribunal qu'utiliser les outils leur permettrait de devenir des dieux et d'aider leur peuple à prospérer. C'est ce qu'ils feront et, ce faisant, ils déclenchèront la rage d'Azura qui se sentira trompée. Azura maudira le peuple Chimers tout entier en lui donnant une nouvelle couleur de peau semblable à la cendre du volcan et des yeux rouges comme le feu de la lave. Ainsi naquit la race des Dunmers, qui peut se traduire dans la langue locale des elfes : les elfes maudits ou elfes sombres/noirs. Le Tribunal étant devenu dieu, le panthéon ALMSIVI se propagea rapidement parmi les Dunmers et ce jusqu'aux événements du 3e jeu Morrowind. Se déroulant quelques milliers d'années après la bataille du mont Écarlate (4e ère), le Tribunal était devenu de plus en plus contesté. Le cœur Lorkhan fut porté disparu et Almalexia, perdant la raison, décida de tuer ses pairs pour profiter seule du pouvoir. Elle réussira à tuer Sotha Sil, mais sera stoppée par le joueur (le Nérévarine). Le joueur finira par détruire le coeur de Lorkhan à l'aide des outils de Kagrenac ce qui provoquera l'éruption du mont Écarlate et forcera les Dunmers à quitter l'île de Vvanderfell et à migrer vers les territoires voisins. Pour revenir à Sotha Sil, c'est aussi le créateur de la cité Mécanique un lieu de haute technologie qui s'inspire des technologies Dwemer. C'est aussi un des membres de l'Ordre Psijique, un ordre de mages-philosophes plus ou moins garant de l'équilibre des plans. Tu kiffes mon tunnel ? Lâche un mfblushuwu stp",
+    "error": "Impossible d'envoyer le message du tunnel."
   },
   "voice": {
     "not_in_voice": "Tu dois être dans un salon vocal pour que je puisse te rejoindre.",

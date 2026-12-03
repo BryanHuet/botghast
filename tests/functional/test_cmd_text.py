@@ -1,5 +1,5 @@
 """
-Functional tests of the text commands (aide, citation, cherchecitation, donneavis).
+Functional tests of the text commands (aide, citation, cherchecitation, tunnel, donneavis).
 
 Each command is run through its registered callback with fake discord objects, and the
 test checks what the bot replied or sent. Expected texts are computed with t() and the
@@ -14,7 +14,7 @@ import pytest
 import bot
 from fakes import FakeCtx, FakeTextChannel
 from texts import style, t
-from views import format_quote, help_text
+from views import format_quote, help_text, split_message
 
 QUOTES = [
     {"citation": "Penser, c'est dire non.", "author": "Alain"},
@@ -290,3 +290,31 @@ class TestDonneAvis:
         await run('donneavis', ctx)
 
         assert only_message(ctx.send) == t('donneavis.error')
+
+
+class TestTunnel:
+    async def test_sends_tunnel_message(self, ctx):
+        await run('tunnel', ctx)
+
+        sent = [call.args[0] for call in ctx.send.await_args_list]
+        assert sent == split_message(t('tunnel.message'))
+        assert all(len(chunk) <= style('message_max_length') for chunk in sent)
+        ctx.reply.assert_not_awaited()
+
+    async def test_long_message_sent_in_several_parts(self, ctx, monkeypatch):
+        long_text = '\n\n'.join(['mot ' * 200] * 5)
+        monkeypatch.setattr(bot, 't', lambda key, **kwargs: long_text)
+
+        await run('tunnel', ctx)
+
+        sent = [call.args[0] for call in ctx.send.await_args_list]
+        assert len(sent) > 1
+        assert all(len(chunk) <= style('message_max_length') for chunk in sent)
+        assert ' '.join(sent).split() == long_text.split()
+
+    async def test_send_failure_replies_error(self, ctx):
+        ctx.send.side_effect = RuntimeError('boom')
+
+        await run('tunnel', ctx)
+
+        assert only_message(ctx.reply) == t('tunnel.error')
